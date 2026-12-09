@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Cubyc Fest{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <span class="brand-tag">Annual Campus Festival</span>
+                <h1 class="site-title">Cubyc Fest</h1>
+            </div>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a class="nav-link" href="{% url 'event_list' %}">Home</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-brand">Cubyc Fest &mdash; Tech, Culture &amp; Innovation</p>
+            <p class="footer-contact">
+                Contact: cubycfest@college.edu &bull; +91 98765 43210 &bull; Student Activity Center, Campus Road
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

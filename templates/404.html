@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found | Cubyc Fest{% endblock %}
+
+{% block content %}
+<div class="detail-wrapper">
+    <a class="back-link" href="{% url 'event_list' %}">&larr; Back to all events</a>
+
+    <section class="ticket ticket-not-found" aria-label="Page not found">
+        <div class="ticket-main">
+            <div class="ticket-top">
+                <div class="date-block date-block-muted" aria-hidden="true">
+                    <span class="date-day-name">ERR</span>
+                    <span class="date-day-num">404</span>
+                    <span class="date-month-year">VOID</span>
+                </div>
+
+                <div class="ticket-heading">
+                    <span class="ticket-kicker mono-text">CUBYC FEST &bull; PAGE LOOKUP</span>
+                    <h2 class="ticket-title">Sorry, that page does not exist.</h2>
+                </div>
+            </div>
+
+            <p class="not-found-copy">
+                We could not find the page you requested on Cubyc Fest.
+            </p>
+
+            <div class="ticket-footer-links">
+                <a class="btn btn-primary" href="{% url 'event_list' %}">Back to all events</a>
+            </div>
+        </div>
+
+        <aside class="ticket-stub">
+            <div class="stub-stamp-wrap">
+                <span class="badge sold-out ticket-stamp">Not Found</span>
+            </div>
+
+            <dl class="stub-meta mono-text">
+                <div class="stub-field">
+                    <dt>Status</dt>
+                    <dd>HTTP 404</dd>
+                </div>
+            </dl>
+        </aside>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Cubyc Fest | Events{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+    <div class="intro-copy">
+        <h2>Explore Cubyc Fest Events</h2>
+        <p>Discover coding sprints, robotics battles, live music, design jams, and creative showcases across campus.</p>
+    </div>
+
+    <form class="search-form" method="get" action="{% url 'event_list' %}">
+        <label class="sr-only" for="search-query">Search events by title</label>
+        <input
+            id="search-query"
+            class="search-input"
+            type="text"
+            name="q"
+            value="{{ query }}"
+            placeholder="Search events by title..."
+        >
+        <button class="btn btn-primary" type="submit">Search</button>
+        {% if query %}
+            <a class="btn btn-secondary" href="{% url 'event_list' %}">Clear</a>
+        {% endif %}
+    </form>
+</section>
+
+{% if query %}
+    <p class="search-summary">
+        Showing results for &ldquo;<strong>{{ query }}</strong>&rdquo; ({{ events|length }} match{{ events|length|pluralize:"es" }}).
+    </p>
+{% endif %}
+
+<section class="events-grid" aria-label="Cubyc Fest events list">
+    {% for event in events %}
+        <article class="event-card">
+            <div class="card-top">
+                <div class="status-row">
+                    {% if event.seats_left == 0 %}
+                        <span class="badge sold-out">Sold out</span>
+                    {% elif event.seats_left < 10 %}
+                        <span class="badge hurry">Hurry, only few seats left!</span>
+                    {% else %}
+                        <span class="badge available">{{ event.seats_left }} seat{{ event.seats_left|pluralize }} available</span>
+                    {% endif %}
+                    <span class="fee-pill">
+                        {% if event.fee == 0 %}Free{% else %}Rs. {{ event.fee }}{% endif %}
+                    </span>
+                </div>
+
+                <h3 class="event-title">
+                    <a href="{% url 'event_detail' event.id %}">{{ event.title|upper }}</a>
+                </h3>
+
+                <ul class="event-meta">
+                    <li><strong>Date:</strong> {{ event.date|date:"D, d M Y" }}</li>
+                    <li><strong>Venue:</strong> {{ event.venue }}</li>
+                    <li><strong>Capacity left:</strong> {{ event.seats_left }} seat{{ event.seats_left|pluralize }}</li>
+                </ul>
+
+                <p class="event-excerpt">{{ event.description|truncatewords:15 }}</p>
+            </div>
+
+            <div class="card-actions">
+                <a class="btn btn-secondary" href="{% url 'event_detail' event.id %}">View Details</a>
+                {% if event.seats_left > 0 %}
+                    <a class="btn btn-primary" href="{% url 'event_detail' event.id %}">Register</a>
+                {% endif %}
+            </div>
+        </article>
+    {% empty %}
+        <div class="empty-state">
+            <svg class="empty-illustration" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="14" y="20" width="76" height="46" rx="8" class="svg-ticket-body" />
+                <line x1="66" y1="22" x2="66" y2="64" class="svg-ticket-perf" />
+                <line x1="24" y1="35" x2="54" y2="35" class="svg-ticket-line" />
+                <line x1="24" y1="45" x2="48" y2="45" class="svg-ticket-line" />
+                <circle cx="82" cy="54" r="16" class="svg-loupe-lens" />
+                <line x1="94" y1="66" x2="108" y2="79" class="svg-loupe-handle" />
+            </svg>
+            <p class="empty">No events found. Try a different search.</p>
+        </div>
+    {% endfor %}
+</section>
+{% endblock %}

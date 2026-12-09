@@ -1,0 +1,29 @@
+CUBYC FEST - SCREENSHOTS CHECKLIST
+==================================
+
+[ ] 1. Event List Page (/)
+    - Full responsive card grid showing all 6 Cubyc Fest events, header, nav, and footer.
+
+[ ] 2. Sold Out Card (/)
+    - "BATTLE OF THE BANDS" card showing the red "Sold out" badge and NO Register button.
+
+[ ] 3. Hurry Card (/)
+    - "ROBOMAZE AUTONOMOUS CHALLENGE" (1 seat) and "PIXELCRAFT UI/UX DESIGN JAM" (6 seats)
+      showing the orange "Hurry, only few seats left!" badge.
+
+[ ] 4. Filtered List (/?q=code)
+    - Search input populated with "code", displaying matching event(s) only.
+
+[ ] 5. Empty Search Result (/?q=zzzz)
+    - Friendly message: "No events found. Try a different search."
+
+[ ] 6. Event Detail Page (/event/1/ or /event/4/)
+    - Uppercase title, formatted date, venue, fee ("Rs. 200" or "Free"),
+      multi-paragraph description (via |linebreaks), seat status, and "Back to all events" link.
+
+[ ] 7. Friendly 404 Page (/event/999/)
+    - Shows "Sorry, event 999 does not exist." with a link back to Home (HTTP status 404).
+
+[ ] 8. Test Output
+    - Terminal screenshot showing `python manage.py check` (0 issues) and
+      `python manage.py test` passing all tests cleanly.

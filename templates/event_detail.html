@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}{{ event.title }} | Cubyc Fest{% endblock %}
+
+{% block content %}
+<div class="detail-wrapper">
+    <a class="back-link" href="{% url 'event_list' %}">&larr; Back to all events</a>
+
+    <article class="ticket {% if event.seats_left == 0 %}ticket-sold-out{% endif %}">
+        <div class="ticket-main">
+            <div class="ticket-top">
+                <div class="date-block" aria-label="Event date">
+                    <span class="date-day-name">{{ event.date|date:"D" }}</span>
+                    <span class="date-day-num">{{ event.date|date:"d" }}</span>
+                    <span class="date-month-year">{{ event.date|date:"M Y" }}</span>
+                </div>
+
+                <div class="ticket-heading">
+                    <span class="ticket-kicker mono-text">CUBYC FEST &bull; EVENT PASS #{{ event.id|stringformat:"02d" }}</span>
+                    <h2 class="ticket-title">{{ event.title|upper }}</h2>
+                    <p class="ticket-full-date mono-text">{{ event.date|date:"D, d M Y" }}</p>
+                </div>
+            </div>
+
+            <div class="ticket-description">
+                <h3>About This Event</h3>
+                {{ event.description|linebreaks }}
+            </div>
+
+            <div class="ticket-footer-links">
+                <a class="btn btn-secondary" href="{% url 'event_list' %}">Back to all events</a>
+            </div>
+        </div>
+
+        <aside class="ticket-stub" aria-label="Ticket details and registration">
+            <div class="stub-stamp-wrap">
+                {% if event.seats_left == 0 %}
+                    <span class="badge sold-out ticket-stamp">Sold out</span>
+                {% elif event.seats_left < 10 %}
+                    <span class="badge hurry">Hurry, only few seats left!</span>
+                {% else %}
+                    <span class="badge available">{{ event.seats_left }} seat{{ event.seats_left|pluralize }} available</span>
+                {% endif %}
+            </div>
+
+            <dl class="stub-meta mono-text">
+                <div class="stub-field">
+                    <dt>Venue</dt>
+                    <dd>{{ event.venue }}</dd>
+                </div>
+                <div class="stub-field">
+                    <dt>Fee</dt>
+                    <dd>{% if event.fee == 0 %}Free{% else %}Rs. {{ event.fee }}{% endif %}</dd>
+                </div>
+                <div class="stub-field">
+                    <dt>Seats</dt>
+                    <dd>{{ event.seats_left }} seat{{ event.seats_left|pluralize }}</dd>
+                </div>
+            </dl>
+
+            <div class="stub-actions">
+                {% if event.seats_left == 0 %}
+                    <button class="btn btn-primary btn-register" type="button" disabled aria-disabled="true">Register</button>
+                {% else %}
+                    <button class="btn btn-primary btn-register" type="button">Register</button>
+                {% endif %}
+            </div>
+        </aside>
+    </article>
+</div>
+{% endblock %}
